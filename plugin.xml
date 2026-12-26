@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<plugin>
+  <extension point="org.eclipse.ui.genericeditor.autoEditStrategies">
+    <autoEditStrategy class="ua.fpga.HdlIndent" contentType="ua.fpga.verilog"/>
+    <autoEditStrategy class="ua.fpga.HdlIndent" contentType="ua.fpga.systemverilog"/>
+  </extension>
+  <extension point="org.eclipse.ui.genericeditor.contentAssistProcessors">
+    <contentAssistProcessor class="ua.fpga.HdlCompletion" contentType="ua.fpga.verilog"/>
+    <contentAssistProcessor class="ua.fpga.HdlCompletion" contentType="ua.fpga.systemverilog"/>
+  </extension>
+  <extension point="org.eclipse.core.contenttype.contentTypes">
+    <content-type id="ua.fpga.verilog" name="Verilog" priority="high" base-type="org.eclipse.core.runtime.text" file-extensions="v,vh" />
+    <content-type id="ua.fpga.systemverilog" name="Systemverilog" priority="high" base-type="org.eclipse.core.runtime.text" file-extensions="sv,svh" />
+  </extension>
+  <extension point="org.eclipse.tm4e.registry.grammars">
+    <grammar scopeName="source.localhdl" path="syntax.json" />
+    <scopeNameContentTypeBinding scopeName="source.localhdl" contentTypeId="ua.fpga.verilog" />
+    <scopeNameContentTypeBinding scopeName="source.localhdl" contentTypeId="ua.fpga.systemverilog" />
+  </extension>
+  <extension point="org.eclipse.lsp4e.languageServer">
+    <server id="ua.fpga.ls" label="Verible HDL" class="ua.fpga.Verible" />
+    <contentTypeMapping id="ua.fpga.ls" contentType="ua.fpga.verilog" languageId="verilog" />
+    <contentTypeMapping id="ua.fpga.ls" contentType="ua.fpga.systemverilog" languageId="systemverilog" />
+  </extension>
+  <extension point="org.eclipse.ui.genericeditor.presentationReconcilers">
+    <presentationReconciler contentType="ua.fpga.verilog" class="org.eclipse.tm4e.ui.text.TMPresentationReconciler" />
+    <presentationReconciler contentType="ua.fpga.systemverilog" class="org.eclipse.tm4e.ui.text.TMPresentationReconciler" />
+  </extension>
+  <extension point="org.eclipse.ui.newWizards">
+    <category id="ua.fpga.wizards" name="FPGA" />
+    <wizard id="ua.fpga.project" name="FPGA Project (Tang Nano 9K)" category="ua.fpga.wizards" project="true" class="ua.fpga.ProjectWizard" icon="fpga.svg">
+      <description>Start from the included Tang Nano 9K design or your configured fpga-new generator.</description>
+    </wizard>
+  </extension>
+  <extension point="org.eclipse.ui.perspectiveExtensions">
+    <perspectiveExtension targetID="*">
+      <newWizardShortcut id="ua.fpga.project" />
+    </perspectiveExtension>
+  </extension>
+  <extension point="org.eclipse.ui.commands">
+    <category id="ua.fpga.category" name="FPGA" />
+    <command id="ua.fpga.format" name="Format HDL" categoryId="ua.fpga.category" defaultHandler="ua.fpga.FormatHdl" />
+    <command id="ua.fpga.new" name="New FPGA Project…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.NewProject" />
+    <command id="ua.fpga.all" name="Build bitstream" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.lint" name="Lint" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.sim" name="Simulate" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.testbench" name="Simulate Testbench…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.wave" name="Waveforms" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.detect" name="Detect board" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.load" name="Load SRAM…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.flash" name="Write Flash…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.clean" name="Clean…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Make" />
+    <command id="ua.fpga.terminal" name="Local Terminal" categoryId="ua.fpga.category" defaultHandler="ua.fpga.LocalTerminal" />
+    <command id="ua.fpga.uart" name="UART terminal…" categoryId="ua.fpga.category" defaultHandler="ua.fpga.Uart" />
+  </extension>
+  <extension point="org.eclipse.ui.bindings">
+    <key commandId="ua.fpga.new" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C SHIFT+F N" />
+    <key commandId="ua.fpga.all" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F B" />
+    <key commandId="ua.fpga.lint" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F L" />
+    <key commandId="ua.fpga.sim" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F S" />
+    <key commandId="ua.fpga.wave" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F W" />
+    <key commandId="ua.fpga.format" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F F" />
+    <key commandId="ua.fpga.detect" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F D" />
+    <key commandId="ua.fpga.load" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F P" />
+    <key commandId="ua.fpga.flash" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F SHIFT+P" />
+    <key commandId="ua.fpga.clean" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F C" />
+    <key commandId="ua.fpga.terminal" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F T" />
+    <key commandId="ua.fpga.uart" schemeId="org.eclipse.ui.emacsAcceleratorConfiguration" contextId="org.eclipse.ui.contexts.window" sequence="CTRL+C F U" />
+  </extension>
+  <extension point="org.eclipse.ui.menus">
+    <menuContribution locationURI="menu:org.eclipse.ui.main.menu?after=additions">
+      <menu id="ua.fpga.menu" label="FPGA">
+        <command commandId="ua.fpga.new" label="New FPGA Project…" />
+        <command commandId="ua.fpga.all" label="Build bitstream" />
+        <command commandId="ua.fpga.lint" label="Lint" />
+        <command commandId="ua.fpga.sim" label="Simulate" />
+        <command commandId="ua.fpga.testbench" label="Simulate Testbench…" />
+        <command commandId="ua.fpga.wave" label="Waveforms" />
+        <command commandId="ua.fpga.format" label="Format HDL" />
+        <command commandId="ua.fpga.detect" label="Detect board" />
+        <command commandId="ua.fpga.load" label="Load SRAM…" />
+        <command commandId="ua.fpga.flash" label="Write Flash…" />
+        <command commandId="ua.fpga.clean" label="Clean…" />
+        <command commandId="ua.fpga.terminal" label="Local Terminal" />
+        <command commandId="ua.fpga.uart" label="UART terminal…" />
+        <command commandId="org.eclipse.ui.perspectives.showPerspective" label="Open FPGA perspective">
+          <parameter name="org.eclipse.ui.perspectives.showPerspective.perspectiveId" value="ua.fpga.perspective" />
+        </command>
+      </menu>
+    </menuContribution>
+  </extension>
+  <extension point="org.eclipse.ui.perspectives">
+    <perspective id="ua.fpga.perspective" name="FPGA" class="ua.fpga.Perspective" icon="fpga.svg" />
+  </extension>
+  <extension point="org.eclipse.ui.views">
+    <category id="ua.fpga.views" name="FPGA" />
+    <view id="ua.fpga.tasks" name="FPGA Tasks &amp; Reports" class="ua.fpga.Tasks" icon="fpga.svg" category="ua.fpga.views" restorable="true" />
+  </extension>
+  <extension point="org.eclipse.ui.preferencePages">
+    <page id="ua.fpga.settings" name="FPGA" class="ua.fpga.Settings" />
+  </extension>
+</plugin>

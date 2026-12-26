@@ -1,0 +1,5 @@
+<feature id="ua.fpga.feature" label="FPGA Tools for Eclipse" version="1.4.0" provider-name="FPGA Tools contributors">
+  <description>Verilog and SystemVerilog editing, FPGA perspective, Tang Nano 9K wizard and Make workflows.</description>
+  <license url="https://www.apache.org/licenses/LICENSE-2.0">Apache License, Version 2.0. See LICENSE in the included plug-in.</license>
+  <plugin id="ua.fpga" version="1.4.0" unpack="false" download-size="0" install-size="0"/>
+</feature>

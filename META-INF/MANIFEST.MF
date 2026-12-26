@@ -1,0 +1,16 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-ActivationPolicy: lazy
+Bundle-Name: FPGA Tools for Eclipse
+Bundle-SymbolicName: ua.fpga;singleton:=true
+Bundle-Version: 1.4.0
+Bundle-License: Apache-2.0
+Bundle-Vendor: FPGA Tools contributors
+Import-Package: org.osgi.framework,org.eclipse.terminal.view.core;resolution:=optional
+Require-Bundle: org.eclipse.core.runtime,org.eclipse.core.commands,
+ org.eclipse.equinox.preferences,org.eclipse.jface.text,org.eclipse.text,
+ org.eclipse.core.filesystem,org.eclipse.core.resources,org.eclipse.ui,org.eclipse.ui.ide,
+ org.eclipse.ui.workbench.texteditor,
+ com.google.gson,org.eclipse.tm4e.ui,org.eclipse.ui.console,org.eclipse.lsp4e,org.eclipse.jface,org.eclipse.swt
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+

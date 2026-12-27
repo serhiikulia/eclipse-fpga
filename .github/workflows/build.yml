@@ -1,0 +1,48 @@
+name: Eclipse FPGA build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Prepare Eclipse CDT 2026-06
+        working-directory: ${{ runner.temp }}
+        run: |
+          file=eclipse-cpp-2026-06-R-linux-gtk-x86_64.tar.gz
+          curl -fLsS --retry 3 "https://archive.eclipse.org/technology/epp/downloads/release/2026-06/R/$file" -o "$file"
+          echo "79e07ece30622c49829980f62f01c883d4bf9a77d48da4ffe415ef137c837b8c080667cadab1eeedafc6e020b2f19132a772c8f86be7671f9ceeb47141402e4a  $file" | sha512sum -c -
+          tar xzf "$file"
+          echo "ECLIPSE_HOME=$PWD/eclipse" >> "$GITHUB_ENV"
+      - name: Build plug-in and p2 archive
+        run: xvfb-run -a ./build.sh
+      - name: Install the packaged feature in Eclipse
+        run: |
+          unzip -q build/fpga-tools-*.zip -d "$RUNNER_TEMP/site"
+          xvfb-run -a "$ECLIPSE_HOME/eclipse" -nosplash -consolelog -data "$RUNNER_TEMP/install-ws" \
+            -application org.eclipse.equinox.p2.director -repository "file:$RUNNER_TEMP/site" \
+            -installIU ua.fpga.feature.feature.group
+          grep '^ua.fpga,' "$ECLIPSE_HOME/configuration/org.eclipse.equinox.simpleconfigurator/bundles.info"
+      - name: Prepare OSS CAD Suite 2026-06-01
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fLsS --retry 3 https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-06-01/oss-cad-suite-linux-x64-20260601.tgz -o suite.tgz
+          echo 'c5f6097b0b2741756b861c87ff6f1ed28fcc1598a5c19c7b72e83811b668c45e  suite.tgz' | sha256sum -c -
+          tar xzf suite.tgz
+          echo "$PWD/oss-cad-suite/bin" >> "$GITHUB_PATH"
+      - name: Test project creation, reports, lint, simulation and bitstream generation
+        run: ./tests/smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eclipse-fpga-p2
+          path: build/fpga-tools-*.zip
+          if-no-files-found: error

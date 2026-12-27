@@ -1,5 +1,7 @@
 # FPGA Tools for Eclipse
 
+[![Eclipse FPGA build](https://github.com/serhiikulia/eclipse-fpga/actions/workflows/build.yml/badge.svg)](https://github.com/serhiikulia/eclipse-fpga/actions/workflows/build.yml)
+
 Edit Verilog and SystemVerilog, simulate a design, inspect nextpnr results and build a bitstream from an Eclipse workspace. The first board template targets the Sipeed Tang Nano 9K. Existing Makefile projects can use other boards.
 
 ## Install
@@ -60,6 +62,8 @@ export ECLIPSE_HOME=/path/to/eclipse
 ./tests/smoke.sh
 ./tests/ui.sh
 ```
+
+GitHub Actions builds the plug-in with JDK 21 and Eclipse CDT 2026-06, installs the generated p2 archive in the temporary IDE and runs the smoke test with OSS CAD Suite 2026-06-01. Download the **eclipse-fpga-p2** artifact from a successful run and extract the outer GitHub ZIP before installing the enclosed p2 ZIP.
 
 The build stages a plug-in and feature and publishes an offline p2 archive under `build/`. The smoke test needs the command line FPGA tools on PATH. It exercises template creation, report parsing, Verilator, simulation and bitstream generation. The UI check launches a temporary graphical workbench, loads the packaged bundle, exercises the wizard and verifies the perspective, report view and editor. It requires a desktop session. Neither test programs hardware.
 
